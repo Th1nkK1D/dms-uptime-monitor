@@ -3,6 +3,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -76,7 +77,7 @@ PluginComponent {
         implicitWidth: root.iconSize
         implicitHeight: root.iconSize
 
-        DankIcon {
+        DIcon {
             anchors.centerIn: parent
             name: "cell_tower"
             size: root.iconSize
@@ -181,7 +182,7 @@ PluginComponent {
                     Row {
                         spacing: Theme.spacingXS
 
-                        DankActionButton {
+                        DActionButton {
                             iconName: "settings"
                             tooltipText: "Open plugin settings"
                             onClicked: {
@@ -194,7 +195,7 @@ PluginComponent {
                             }
                         }
 
-                        DankActionButton {
+                        DActionButton {
                             iconName: "refresh"
                             tooltipText: "Check all now"
                             enabled: !UptimeService.linkDown
@@ -300,7 +301,7 @@ PluginComponent {
                                         }
                                     }
 
-                                    DankIcon {
+                                    DIcon {
                                         id: chevron
                                         anchors.top: parent.top
                                         anchors.topMargin: Math.round((labelText.height - height) / 2)
@@ -346,14 +347,14 @@ PluginComponent {
                                         Row {
                                             spacing: Theme.spacingS
 
-                                            DankButton {
+                                            DButton {
                                                 buttonHeight: 32
                                                 text: modelData.paused ? "Resume" : "Pause"
                                                 iconName: modelData.paused ? "play_arrow" : "pause"
                                                 onClicked: UptimeService.setPaused(modelData.key, !modelData.paused)
                                             }
 
-                                            DankButton {
+                                            DButton {
                                                 buttonHeight: 32
                                                 text: "Open"
                                                 iconName: "open_in_new"
@@ -364,7 +365,7 @@ PluginComponent {
                                                 }
                                             }
 
-                                            DankButton {
+                                            DButton {
                                                 buttonHeight: 32
                                                 visible: !modelData.paused
                                                 text: "Check now"

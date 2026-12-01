@@ -3,6 +3,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -81,7 +82,7 @@ PluginSettings {
                 }
             }
 
-            DankTextField {
+            DTextField {
                 id: field
                 width: 110
                 anchors.verticalCenter: parent.verticalCenter
@@ -313,7 +314,7 @@ PluginSettings {
                             width: parent.width
                             spacing: Theme.spacingS
 
-                            DankTextField {
+                            DTextField {
                                 id: labelField
                                 width: (parent.width - Theme.spacingS * 2 - rowActions.width) * 0.32
                                 placeholderText: "Label"
@@ -322,7 +323,7 @@ PluginSettings {
                                 onEditingFinished: targetsEditor.update(card.index, "label", text)
                             }
 
-                            DankTextField {
+                            DTextField {
                                 id: urlField
                                 width: parent.width - labelField.width - rowActions.width - Theme.spacingS * 2
                                 placeholderText: "https://example.com/health"
@@ -336,7 +337,7 @@ PluginSettings {
                                 anchors.verticalCenter: parent.verticalCenter
                                 spacing: Theme.spacingXS
 
-                                DankActionButton {
+                                DActionButton {
                                     iconName: card.paused ? "play_arrow" : "pause"
                                     iconColor: card.paused ? Theme.primary : Theme.surfaceText
                                     tooltipText: card.paused ? "Resume checks" : "Pause checks"
@@ -346,7 +347,7 @@ PluginSettings {
                                     }
                                 }
 
-                                DankActionButton {
+                                DActionButton {
                                     iconName: "arrow_upward"
                                     tooltipText: "Move up"
                                     enabled: card.index > 0
@@ -357,7 +358,7 @@ PluginSettings {
                                     }
                                 }
 
-                                DankActionButton {
+                                DActionButton {
                                     iconName: "arrow_downward"
                                     tooltipText: "Move down"
                                     enabled: card.index < targetsModel.count - 1
@@ -368,7 +369,7 @@ PluginSettings {
                                     }
                                 }
 
-                                DankActionButton {
+                                DActionButton {
                                     iconName: "delete"
                                     iconColor: Theme.error
                                     tooltipText: "Remove endpoint"
@@ -388,7 +389,7 @@ PluginSettings {
 
                             readonly property real fieldWidth: Math.max(64, (width - advancedButton.width - testButton.width - spacing * 3) / 2)
 
-                            DankDropdown {
+                            DDropdown {
                                 id: methodDropdown
                                 width: optionsRow.fieldWidth
                                 dropdownWidth: 110
@@ -397,7 +398,7 @@ PluginSettings {
                                 onValueChanged: value => targetsEditor.update(card.index, "method", value)
                             }
 
-                            DankTextField {
+                            DTextField {
                                 id: expectField
                                 width: optionsRow.fieldWidth
                                 placeholderText: "Expect"
@@ -409,7 +410,7 @@ PluginSettings {
                                 onEditingFinished: targetsEditor.update(card.index, "expect", UptimeService.normalizeExpect(text))
                             }
 
-                            DankActionButton {
+                            DActionButton {
                                 id: advancedButton
                                 anchors.verticalCenter: parent.verticalCenter
                                 iconName: card.advancedOpen ? "expand_less" : "tune"
@@ -418,7 +419,7 @@ PluginSettings {
                                 onClicked: card.advancedOpen = !card.advancedOpen
                             }
 
-                            DankButton {
+                            DButton {
                                 id: testButton
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: card.testing ? "Testing…" : "Test"
@@ -483,7 +484,7 @@ PluginSettings {
                 }
             }
 
-            DankButton {
+            DButton {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: "Add endpoint"
                 iconName: "add"
